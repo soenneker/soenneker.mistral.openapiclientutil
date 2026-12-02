@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Mistral.HttpClients" Version="11.0.185" />
+        <PackageReference Include="Soenneker.Mistral.HttpClients" Version="11.0.186" />
         <PackageReference Include="Soenneker.Mistral.OpenApiClient" Version="11.0.90" />
     </ItemGroup>
 </Project>
