@@ -18,9 +18,10 @@ public sealed class MistralOpenApiClientUtil : IMistralOpenApiClientUtil
 
     public MistralOpenApiClientUtil(IMistralOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<MistralOpenApiClient>(async token =>
+        _client = new AsyncSingleton<MistralOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IMistralOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
