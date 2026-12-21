@@ -14,6 +14,7 @@ namespace Soenneker.Mistral.OpenApiClientUtil;
 /// <inheritdoc cref="IMistralOpenApiClientUtil" />
 public sealed class MistralOpenApiClientUtil : IMistralOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<MistralOpenApiClient> _client;
 
     public MistralOpenApiClientUtil(IMistralOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class MistralOpenApiClientUtil : IMistralOpenApiClientUtil
             var clientProvider = (IMistralOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new MistralOpenApiClient(requestAdapter);
         });
